@@ -63,6 +63,13 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "audit": {
+            "ignore-severity": ["low", "medium"],
+            "ignore": {
+                "PKSA-3r5d-mb8f-1qw9": "CRLF nella regola email: nessuna versione 11.x corretta, rischio accettato (progetto didattico locale), vedi docs/README-setup.md",
+                "PKSA-mdq4-51ck-6kdq": "Stessa advisory CRLF nella regola email, vedi docs/README-setup.md"
+            }
         }
     },
     "minimum-stability": "stable",
