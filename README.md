@@ -59,3 +59,22 @@ Supponiamo che ci sia una misconfiguration a livello di CORS (config/cors.php) c
 ### Mitigazione
 Creare un meccanismo che filtri il testo prima di salvarlo e per essere sicuri anche in fase di visualizzazione dell'articolo.
 
+
+## Indice della documentazione
+
+Ogni challenge e bonus segue il template [docs/TEMPLATE.md](docs/TEMPLATE.md) (Scenario, Attacco, Mitigazione, Verifica, Evidenze).
+
+### Challenge
+1. [Rate limiter mancante](docs/challenges/ch1-rate-limiter.md)
+2. [Operazioni critiche in GET (CSRF)](docs/challenges/ch2-csrf-get.md)
+3. [Logging mancante](docs/challenges/ch3-logging.md)
+4. [SSRF e CORS](docs/challenges/ch4-ssrf-cors.md)
+5. [Stored XSS](docs/challenges/ch5-stored-xss.md)
+6. [Mass assignment](docs/challenges/ch6-mass-assignment.md)
+
+### Bonus
+1. [Bonus 1 - Rate limiter sul login Fortify](docs/bonus/bonus1-rate-limiter-login.md)
+2. [Bonus 2 - Header anti-clickjacking](docs/bonus/bonus2-clickjacking.md)
+3. [Bonus 3 - Analisi ricerca full text con Scout](docs/bonus/bonus3-scout-fulltext.md)
+4. [Bonus 4 - Triage della scansione OWASP ZAP](docs/bonus/bonus4-owasp-zap.md)
+5. [Bonus 5 - Policies Laravel per gli articoli](docs/bonus/bonus5-policies.md)
