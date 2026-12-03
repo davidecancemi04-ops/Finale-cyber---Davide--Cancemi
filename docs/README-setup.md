@@ -25,9 +25,10 @@ Progetto didattico di cyber security, solo in locale. Il programma resta com'è:
 - `composer update` restando su Laravel 11 (vincoli di `composer.json` invariati): laravel/framework 11.4.0 → 11.57.2, livewire/livewire 3.5.2 → 3.8.12, e patch delle altre librerie. Il blocco di sicurezza di Composer è stato disattivato solo per questo comando, perché rifiuta tutte le versioni 11.x.
 - Restano 5 advisory, tutte su laravel/framework, senza nessuna versione 11.x che le corregga:
   - high: CRLF injection nella regola di validazione `email` di default (PKSA-3r5d-mb8f-1qw9 e il duplicato PKSA-mdq4-51ck-6kdq / CVE-2026-48019);
+  - high (aggiunta il 2026-12-03): Denial of service con corpo JSON costruito ad arte (PKSA-273f-gxck-7gpy / CVE-2026-142612), corretta solo da Laravel 12.74;
   - medium: Temporary Signed URL Path Confusion;
   - low: Task Output Injection nel Concurrency Process; XSS nella pagina di debug (CVE-2026-102279).
-- Rischio accettato: è un progetto didattico solo in locale e passare a Laravel 12 cambierebbe il programma. In `composer.json` (`config.audit`) la high CRLF è ignorata con il motivo e low/medium non bloccano. Così `composer audit` non segnala high o critical aperte non motivate (SEC09).
+- Rischio accettato: è un progetto didattico solo in locale e passare a Laravel 12 cambierebbe il programma. In `composer.json` (`config.audit`) le high CRLF e DoS JSON sono ignorate con il motivo (la seconda accettata dall'utente il 2026-12-03) e low/medium non bloccano. Così `composer audit` non segnala high o critical aperte non motivate (SEC09).
 - Mitigazione possibile in futuro: passare a Laravel 12, oppure usare la regola `email:rfc,strict` e rifiutare i caratteri di controllo dove l'email finisce in intestazioni di posta.
 
 ## Prerequisiti a carico dell'utente
