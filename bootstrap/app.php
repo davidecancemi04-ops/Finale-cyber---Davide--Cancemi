@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // CH1 - Applica il limiter globale (definito in AppServiceProvider come
+        // 'global', 120 richieste/min per IP) a tutte le rotte del gruppo "web".
+        // Le rotte possono aggiungere un limite piu' stretto: la ricerca usa
+        // "throttle:search" (30/min) e i due contatori si sommano.
         $middleware->web(append: ['throttle:global']);
         $middleware->alias([
             'admin' => App\Http\Middleware\UserIsAdmin::class,

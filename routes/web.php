@@ -16,6 +16,8 @@ Route::get('/articles/index', [ArticleController::class, 'index'])->name('articl
 Route::get('/articles/show/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
 Route::get('/articles/category/{category}', [ArticleController::class, 'byCategory'])->name('articles.byCategory');
 Route::get('/articles/user/{user}', [ArticleController::class, 'byUser'])->name('articles.byUser');
+// CH1 - "throttle:search" applica il limiter 'search' (30/min per IP): oltre la
+// soglia la rotta risponde 429 con Retry-After, difesa contro i DoS sulla ricerca.
 Route::get('/articles/search', [ArticleController::class, 'articleSearch'])->middleware('throttle:search')->name('articles.search');
 
 // Writer routes
