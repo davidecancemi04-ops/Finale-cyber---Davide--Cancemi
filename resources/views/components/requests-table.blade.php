@@ -14,6 +14,13 @@
                 <td>{{$user->name}}</td>
                 <td>{{$user->email}}</td>
                 <td>
+                    {{-- CH2 - Cambio ruolo via <form> e non piu' via <a href>.
+                         Un link e' una GET: cambiava ruolo con una sola navigazione,
+                         quindi era attaccabile in CSRF. Il form manda POST e usa la
+                         direttiva method-spoofing di Blade (l'HTML conosce solo
+                         GET/POST: Laravel legge il campo nascosto _method e instrada
+                         sulla rotta PATCH); la direttiva csrf aggiunge il token nascosto
+                         che prova che la richiesta parte davvero dalla nostra pagina. --}}
                     @switch($role)
                         @case('admin')
                             <form action="{{route('admin.setAdmin', $user)}}" method="POST">

@@ -41,6 +41,12 @@ Route::middleware('revisor')->group(function(){
 // Admin routes
 Route::middleware(['admin','admin.local'])->group(function(){
     Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    // CH2 - Cambio ruolo in PATCH (prima era GET). Un'operazione che MODIFICA
+    // stato non va in GET: una GET si attiva con una semplice navigazione (link,
+    // <img>, redirect), quindi era sfruttabile via CSRF. Con PATCH una GET riceve
+    // 405 (metodo non ammesso) e un PATCH senza token CSRF riceve 419. Il form
+    // che le chiama (components/requests-table.blade.php) include @csrf e
+    // @method('PATCH'): solo una richiesta partita dalla nostra app ha il token.
     Route::patch('/admin/{user}/set-admin', [AdminController::class, 'setAdmin'])->name('admin.setAdmin');
     Route::patch('/admin/{user}/set-revisor', [AdminController::class, 'setRevisor'])->name('admin.setRevisor');
     Route::patch('/admin/{user}/set-writer', [AdminController::class, 'setWriter'])->name('admin.setWriter');
