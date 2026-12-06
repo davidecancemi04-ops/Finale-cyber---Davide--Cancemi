@@ -73,6 +73,18 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // Canale dedicato agli eventi di sicurezza (ART07, SEC03): file giornaliero
+        // separato da laravel.log, conservato 30 giorni. NON e' nello stack di default.
+        // Il tap aggiunge IP e id utente e oscura password, token, api key e dati finanziari.
+        'security' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/security.log'),
+            'level' => env('LOG_SECURITY_LEVEL', 'info'),
+            'days' => 30,
+            'tap' => [App\Logging\SecurityLogTap::class],
+            'replace_placeholders' => true,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),
