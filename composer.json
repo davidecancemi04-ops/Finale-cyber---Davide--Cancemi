@@ -69,7 +69,8 @@
             "ignore": {
                 "PKSA-3r5d-mb8f-1qw9": "CRLF nella regola email: nessuna versione 11.x corretta, rischio accettato (progetto didattico locale), vedi docs/README-setup.md",
                 "PKSA-mdq4-51ck-6kdq": "Stessa advisory CRLF nella regola email, vedi docs/README-setup.md",
-                "PKSA-273f-gxck-7gpy": "DoS con corpo JSON costruito ad arte (CVE-2026-142612): nessuna versione 11.x corretta, rischio accettato dall'utente il 2026-12-03 (progetto didattico locale), vedi docs/README-setup.md"
+                "PKSA-273f-gxck-7gpy": "DoS con corpo JSON costruito ad arte (CVE-2026-142612): nessuna versione 11.x corretta, rischio accettato dall'utente il 2026-12-03 (progetto didattico locale), vedi docs/README-setup.md",
+                "PKSA-7567-ypy7-f3yn": "DoS nella validazione numerica con esponente estremo (CVE-2026-142610): nessuna versione 11.x corretta, rischio accettato dall'utente il 2026-12-06 (progetto didattico locale), vedi docs/README-setup.md"
             }
         }
     },
