@@ -34,7 +34,10 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+            // L'input puo' non essere una stringa (es. email[]=a): in quel caso si usa stringa vuota, niente 500
+            $username = $request->input(Fortify::username());
+            $username = is_string($username) ? $username : '';
+            $throttleKey = Str::transliterate(Str::lower($username).'|'.$request->ip());
 
             return Limit::perMinute(5)->by($throttleKey);
         });

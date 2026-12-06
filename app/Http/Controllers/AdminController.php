@@ -57,6 +57,7 @@ class AdminController extends Controller
     public function setAdmin(User $user){
         $user->is_admin = true;
         $user->save();
+        $this->logRoleChange($user, 'admin');
 
         return redirect(route('admin.dashboard'))->with('message', "$user->name is now administrator");
     }
@@ -64,6 +65,7 @@ class AdminController extends Controller
     public function setRevisor(User $user){
         $user->is_revisor = true;
         $user->save();
+        $this->logRoleChange($user, 'revisor');
 
         return redirect(route('admin.dashboard'))->with('message', "$user->name is now revisor");
     }
@@ -71,8 +73,22 @@ class AdminController extends Controller
     public function setWriter(User $user){
         $user->is_writer = true;
         $user->save();
+        $this->logRoleChange($user, 'writer');
 
         return redirect(route('admin.dashboard'))->with('message', "$user->name is now writer");
+    }
+
+    /**
+     * CH3 - evento critico role.changed: chi ha agito (actor_id), chi ha ricevuto
+     * il ruolo (target_id) e quale ruolo. Solo id e nome ruolo, nessun dato personale.
+     */
+    private function logRoleChange(User $target, string $role): void
+    {
+        Log::channel('security')->info('role.changed', [
+            'actor_id' => Auth::id(),
+            'target_id' => $target->id,
+            'role' => $role,
+        ]);
     }
 
     public function editTag(Request $request, Tag $tag){

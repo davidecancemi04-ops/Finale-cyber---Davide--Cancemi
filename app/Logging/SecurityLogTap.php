@@ -95,6 +95,9 @@ class SecurityLogTap
                 $out[$key] = get_class($value);
             } elseif (is_resource($value)) {
                 $out[$key] = 'resource';
+            } elseif (is_string($value)) {
+                // CR/LF -> spazio anche nei valori (es. email del login fallito): niente log injection
+                $out[$key] = str_replace(["\r\n", "\r", "\n"], ' ', $value);
             } else {
                 $out[$key] = $value;
             }

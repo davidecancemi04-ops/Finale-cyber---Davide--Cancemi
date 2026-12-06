@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Tag;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -40,6 +41,9 @@ class AppServiceProvider extends ServiceProvider
         // sito, quindi qui la soglia e' piu' alta (120/min per IP). Frena un attacco
         // spalmato su molte rotte diverse senza penalizzare la navigazione normale.
         RateLimiter::for('global', fn (Request $request) => Limit::perMinute(120)->by($request->ip()));
+
+        // CH3 - log eventi di autenticazione (login, login fallito, registrazione, logout)
+        Event::subscribe(\App\Listeners\SecurityEventSubscriber::class);
 
         if(Schema::hasTable('categories')){
             $categories = Category::all();

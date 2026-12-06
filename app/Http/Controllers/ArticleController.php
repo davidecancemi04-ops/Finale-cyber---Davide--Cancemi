@@ -76,6 +76,9 @@ class ArticleController extends Controller implements HasMiddleware
             $article->tags()->attach($newTag);
         }
 
+        // CH3 - evento critico: creazione riuscita (solo dopo validazione e salvataggio)
+        Log::channel('security')->info('article.created', ['actor_id' => Auth::id(), 'article_id' => $article->id]);
+
         return redirect(route('homepage'))->with('message', 'Articolo creato con successo');
     }
 
@@ -143,6 +146,9 @@ class ArticleController extends Controller implements HasMiddleware
         }
         $article->tags()->sync($newTags);
 
+        // CH3 - evento critico: modifica riuscita (solo id, mai il contenuto)
+        Log::channel('security')->info('article.updated', ['actor_id' => Auth::id(), 'article_id' => $article->id]);
+
         return redirect(route('writer.dashboard'))->with('message', 'Articolo modificato con successo');
     }
 
@@ -155,7 +161,10 @@ class ArticleController extends Controller implements HasMiddleware
             $article->tags()->detach($tag);
         }
         $article->delete();
-        
+
+        // CH3 - evento critico: eliminazione riuscita (id di chi agisce e dell'articolo, nessun testo utente)
+        Log::channel('security')->info('article.deleted', ['actor_id' => Auth::id(), 'article_id' => $article->id]);
+
         return redirect()->back()->with('message', 'Articolo cancellato con successo');
     }
 
