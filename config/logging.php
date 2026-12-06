@@ -78,7 +78,9 @@ return [
         // Il tap aggiunge IP e id utente e oscura password, token, api key e dati finanziari.
         'security' => [
             'driver' => 'daily',
-            'path' => storage_path('logs/security.log'),
+            // Percorso relativo a storage/: i test (phpunit.xml) lo spostano in
+            // logs/testing/ cosi' non sporcano il vero log di sicurezza.
+            'path' => storage_path(env('LOG_SECURITY_FILE', 'logs/security.log')),
             'level' => env('LOG_SECURITY_LEVEL', 'info'),
             'days' => 30,
             'tap' => [App\Logging\SecurityLogTap::class],
