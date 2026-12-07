@@ -5,10 +5,11 @@
         <div class="d-flex">
             <select wire:model="selectedApi" id="apiSelect" class="form-select">
                 <option value="">Choose country</option>
-                <option value="https://newsapi.org/v2/top-headlines?country=it&apiKey=APIKEY_RIMOSSA">NewsAPI - IT</option>
-                <option value="https://newsapi.org/v2/top-headlines?country=gb&apiKey=APIKEY_RIMOSSA">NewsAPI - Uk</option>
-                <option value="https://newsapi.org/v2/top-headlines?country=us&apiKey=APIKEY_RIMOSSA">NewsAPI - US</option>
+                <option value="it">NewsAPI - IT</option>
+                <option value="gb">NewsAPI - Uk</option>
+                <option value="us">NewsAPI - US</option>
             </select>
+            @error('selectedApi') <div class="text-danger">{{ $message }}</div> @enderror
             <button type="submit" class="btn btn-info">Go</button>
         </div>
     </form>
