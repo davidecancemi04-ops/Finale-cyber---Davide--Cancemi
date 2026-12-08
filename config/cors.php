@@ -19,7 +19,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => ['http://cyber.blog:8000', 'http://internal.admin:8000'],
 
     'allowed_origins_patterns' => [],
 
