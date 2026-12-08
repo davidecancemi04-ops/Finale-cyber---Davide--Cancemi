@@ -3,42 +3,55 @@
 namespace App\Services;
 
 use GuzzleHttp\Client;
-use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\GuzzleException;
 
 class HttpService
 {
     protected $client;
-    protected $allowedDomains = ['internal.finance','newsapi.org'];
     protected $allowedProtocols = ['http', 'https'];
     protected $refererHeader; // Intestazione Referer
 
-    public function __construct()
+    public function __construct(?Client $client = null)
     {
         $this->refererHeader = config('app.url');
-        $this->client = new Client();
+        $this->client = $client ?? new Client();
     }
 
     public function getRequest($url)
     {
-        $parsedUrl = parse_url($url);
+        $parsedUrl = parse_url((string) $url);
 
         // Validate protocol
-        if (!in_array($parsedUrl['scheme'], $this->allowedProtocols)) {
+        if (!in_array($parsedUrl['scheme'] ?? null, $this->allowedProtocols, true)) {
             return 'Protocol not allowed';
         }
-       
-        // Validate domain
-        if (!isset($parsedUrl['host']) || !in_array($parsedUrl['host'], $this->allowedDomains)) {
+
+        // Validate domain contro la config
+        $allowedHosts = config('http.allowed_hosts', []);
+        $host = $parsedUrl['host'] ?? null;
+        if ($host === null || !array_key_exists($host, $allowedHosts)) {
             return 'Domain not allowed';
         }
 
-        // Aggiungi l'intestazione Referer per le richieste al server locale
-        $options['headers'] = ['Referer' => $this->refererHeader];
+        // Nota: il valore 'admin' in config copre sia admin sia superadmin, perché
+        // entrambi hanno is_admin=true (es. super.admin@aulab.it ha is_admin=true).
+        // Controllo ruolo PRIMA di qualsiasi richiesta
+        $requiredRole = $allowedHosts[$host];
+        if ($requiredRole !== null && !auth()->user()?->is_admin) {
+            abort(403);
+        }
+
+        $options = [
+            'headers' => ['Referer' => $this->refererHeader],
+            'timeout' => 5,
+            'connect_timeout' => 3,
+            'allow_redirects' => false,
+        ];
 
         try {
             $response = $this->client->request('GET', $url, $options);
             return $response->getBody()->getContents();
-        } catch (RequestException $e) {
+        } catch (GuzzleException $e) {
             return 'Something went wrong: ' . $e->getMessage();
         }
     }
