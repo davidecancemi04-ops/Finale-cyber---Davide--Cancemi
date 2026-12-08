@@ -7,6 +7,8 @@ use App\Models\User;
 use App\Models\Article;
 use App\Models\Category;
 use Illuminate\Support\Str;
+use Mews\Purifier\Facades\Purifier;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
@@ -16,6 +18,19 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 
 class ArticleController extends Controller implements HasMiddleware
 {
+    /**
+     * CH5 / ART14 - sanitizza il body (elenco chiuso di tag) prima del salvataggio.
+     * Se dopo la pulizia non resta contenuto, errore di validazione chiaro.
+     */
+    private function cleanBody(string $body): string
+    {
+        $clean = trim(Purifier::clean($body, 'articles'));
+        if ($clean === '' || (trim(strip_tags($clean)) === '' && ! str_contains($clean, '<img'))) {
+            throw ValidationException::withMessages(['body' => 'Il testo dell\'articolo non contiene contenuto valido.']);
+        }
+        return $clean;
+    }
+
     public static function middleware()
     {
         return [
@@ -47,7 +62,7 @@ class ArticleController extends Controller implements HasMiddleware
         $request->validate([
             'title' => 'required|unique:articles|min:5',
             'subtitle' => 'required|min:5',
-            'body' => 'required|min:10',
+            'body' => 'required|string|min:10',
             'image' => 'required|image',
             'category' => 'required',
             'tags' => 'required'
@@ -56,7 +71,7 @@ class ArticleController extends Controller implements HasMiddleware
         $article = Article::create([
             'title' => $request->title,
             'subtitle' => $request->subtitle,
-            'body' => $request->body,
+            'body' => $this->cleanBody($request->body),
             'image' => $request->file('image')->store('public/images'),
             'category_id' => $request->category,
             'user_id' => Auth::user()->id,
@@ -109,7 +124,7 @@ class ArticleController extends Controller implements HasMiddleware
         $request->validate([
             'title' => 'required|min:5|unique:articles,title,' . $article->id,
             'subtitle' => 'required|min:5',
-            'body' => 'required|min:10',
+            'body' => 'required|string|min:10',
             'image' => 'image',
             'category' => 'required',
             'tags' => 'required'
@@ -118,7 +133,7 @@ class ArticleController extends Controller implements HasMiddleware
         $article->update([
             'title' => $request->title,
             'subtitle' => $request->subtitle,
-            'body' => $request->body,
+            'body' => $this->cleanBody($request->body),
             'category_id' => $request->category,
             'slug' => Str::slug($request->title),
         ]);
