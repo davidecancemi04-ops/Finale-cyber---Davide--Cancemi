@@ -25,7 +25,8 @@
                     </div>
                 </div>
                 <hr>
-                <p>{!!$article->body!!}</p>
+                {{-- CH5 / ART15 (SEC06): il body viene sanitizzato anche alla visualizzazione (profilo 'articles'), per coprire righe inserite direttamente nel DB --}}
+                <div>{!! \Mews\Purifier\Facades\Purifier::clean($article->body, 'articles') !!}</div>
                 @if (Auth::user() && Auth::user()->is_revisor && !$article->is_accepted)
                     <div class="container my-5">
                         <div class="row">
