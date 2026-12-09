@@ -16,18 +16,24 @@ class RevisorController extends Controller
     }
 
     public function acceptArticle(Article $article){
+        // Bonus 5 - solo il revisor (policy review)
+        $this->authorize('review', $article);
         $article->is_accepted = true;
         $article->save();
         return redirect(route('revisor.dashboard'))->with('message', 'Article Published');
     }
 
     public function rejectArticle(Article $article){
+        // Bonus 5 - solo il revisor (policy review)
+        $this->authorize('review', $article);
         $article->is_accepted = false;
         $article->save();
         return redirect(route('revisor.dashboard'))->with('message', 'Article Declined');
     }
 
     public function undoArticle(Article $article){
+        // Bonus 5 - solo il revisor (policy review)
+        $this->authorize('review', $article);
         $article->is_accepted = NULL;
         $article->save();
         return redirect(route('revisor.dashboard'))->with('message', 'Article back to review');

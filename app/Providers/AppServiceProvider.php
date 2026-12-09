@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Article;
 use App\Models\Category;
+use App\Policies\ArticlePolicy;
+use Illuminate\Support\Facades\Gate;
 use App\Models\Tag;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -44,6 +47,9 @@ class AppServiceProvider extends ServiceProvider
 
         // CH3 - log eventi di autenticazione (login, login fallito, registrazione, logout)
         Event::subscribe(\App\Listeners\SecurityEventSubscriber::class);
+
+        // Bonus 5 - registrazione esplicita della policy sugli articoli (SEC11)
+        Gate::policy(Article::class, ArticlePolicy::class);
 
         if(Schema::hasTable('categories')){
             $categories = Category::all();

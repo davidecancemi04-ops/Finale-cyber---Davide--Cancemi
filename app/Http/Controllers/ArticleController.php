@@ -110,9 +110,8 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function edit(Article $article)
     {
-        if(Auth::user()->id != $article->user_id){
-            return redirect()->route('homepage')->with('alert', 'Accesso non consentito');
-        }
+        // Bonus 5 - autorizzazione via ArticlePolicy (403 se negato)
+        $this->authorize('update', $article);
         return view('articles.edit', compact('article'));
     }
 
@@ -121,6 +120,9 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function update(Request $request, Article $article)
     {
+        // Bonus 5 - autorizzazione prima della validazione
+        $this->authorize('update', $article);
+
         $request->validate([
             'title' => 'required|min:5|unique:articles,title,' . $article->id,
             'subtitle' => 'required|min:5',
@@ -172,6 +174,9 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function destroy(Article $article)
     {
+        // Bonus 5 - autorizzazione prima di toccare i tag
+        $this->authorize('delete', $article);
+
         foreach ($article->tags as $tag) {
             $article->tags()->detach($tag);
         }

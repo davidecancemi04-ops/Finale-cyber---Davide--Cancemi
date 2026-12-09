@@ -45,6 +45,12 @@ class User extends Authenticatable
         ];
     }
 
+    // Bonus 5 - superadmin = tutti e tre i ruoli attivi (null conta come false)
+    public function isSuperAdmin(): bool
+    {
+        return (bool) $this->is_admin && (bool) $this->is_writer && (bool) $this->is_revisor;
+    }
+
     public function articles(){
         return $this->hasMany(Article::class);
     }
