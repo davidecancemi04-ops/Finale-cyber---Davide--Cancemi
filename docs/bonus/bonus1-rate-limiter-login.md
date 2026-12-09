@@ -1,3 +1,3 @@
 # Bonus 1 - Rate limiter sul login Fortify
 
-> Segnaposto: compilare seguendo `docs/TEMPLATE.md` (Scenario, Attacco, Mitigazione, Verifica, Evidenze).
+Documentazione completa: [docs/bonus/README.md](README.md#bonus-1---rate-limiter-sul-login-fortify)
