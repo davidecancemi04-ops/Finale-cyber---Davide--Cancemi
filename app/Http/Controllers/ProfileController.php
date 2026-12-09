@@ -16,7 +16,7 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
-        $request->validate([
+        $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
@@ -34,8 +34,8 @@ class ProfileController extends Controller
             'password.confirmed' => 'La conferma della password non coincide.',
         ]);
 
-        // VOLUTAMENTE VULNERABILE (CH6, mass assignment): aggiorna con l'intero input. Corretto in ART18.
-        $data = $request->except('password_confirmation');
+        // CH6 mitigata (ART18): si usano solo i dati validati (name, email, password).
+        unset($data['password_confirmation']);
         if (empty($data['password'])) {
             unset($data['password']);
         }
