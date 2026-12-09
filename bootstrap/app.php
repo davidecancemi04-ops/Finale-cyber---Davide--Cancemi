@@ -21,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // In prepend: gira prima dei throttle, cosi' respinge subito gli IP bloccati
         // e vede (dopo $next) le 429 generate dai limiter per contarle.
         $middleware->web(prepend: [\App\Http\Middleware\BlockAbusiveIp::class]);
+        // Bonus 2 - middleware GLOBALE: header anti-clickjacking anche su 404/419/429 e rotte fuori dal gruppo web.
+        $middleware->append(FrameGuard::class);
         $middleware->alias([
             'admin' => App\Http\Middleware\UserIsAdmin::class,
             'revisor' => App\Http\Middleware\UserIsRevisor::class,
